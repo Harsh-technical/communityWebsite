@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Community Notice Board</title>
+  <style>
+    body {
+      background: #f0f0f0;
+      font-family: Arial;
+    }
+    h1 {
+      color: black;
+      text-align: center;
+      background: #ffcc00;
+      padding: 10px;
+      border: 2px solid black;
+    }
+    .section {
+      border: 1px solid gray;
+      padding: 10px;
+      margin: 20px;
+      background-color: white;
+    }
+    h2 {
+      color: darkblue;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 50px;
+      color: gray;
+    }
+    input, button {
+      padding: 5px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Community Notice Board</h1>
+
+  <div class="section">
+    <h2>Announcements</h2>
+    <ul id="announcementList">
+      <li>Water tank cleaning on 6th Aug – No supply from 8 AM to 12 PM</li>
+      <li>Lift in B Block under maintenance</li>
+    </ul>
+
+    <h3>Add New Announcement (Admin)</h3>
+    <input type="text" id="newAnnouncement" placeholder="Type announcement here" size="50">
+    <button onclick="addAnnouncement()">Add</button>
+  </div>
+
+  <div class="section">
+    <h2>Upcoming Events</h2>
+    <p>15th August: Flag Hoisting at 9 AM – Community Park</p>
+    <p>20th August: Tree Plantation Drive – Volunteers Needed</p>
+  </div>
+
+  <div class="section">
+    <h2>Buy / Sell / Rent</h2>
+    <p>Looking for a 2BHK to rent near gate 2 – Call 9876543210</p>
+    <p>Old bicycle for sale – ₹1,500 – Contact Raju in Flat 101C</p>
+  </div>
+
+  <div class="section">
+    <h2>Contact Admin</h2>
+    <p>Write to: colonyadmin@email.com</p>
+    <p>Call: 01234-567890</p>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 XYZ Community Board
+  </div>
+
+  <script>
+    function addAnnouncement() {
+      var text = document.getElementById("newAnnouncement").value;
+      if (text.trim() !== "") {
+        var li = document.createElement("li");
+        li.textContent = text;
+        document.getElementById("announcementList").appendChild(li);
+        document.getElementById("newAnnouncement").value = "";
+      } else {
+        alert("Please enter an announcement.");
+      }
+    }
+  </script>
+
+</body>
+</html>
